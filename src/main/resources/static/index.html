@@ -1,24 +1,32 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QuadraFácil — entrega inicial</title>
-  <style>
-    body { font: 16px/1.6 system-ui, sans-serif; background: #f4f6f1; color: #203d32; margin: 0; }
-    main { max-width: 680px; margin: 60px auto; padding: 32px; background: white; border: 1px solid #dce2d7; }
-    h1 { margin-top: 0; } a { color: #205b42; } small { color: #59665c; }
-  </style>
-</head>
-<body><main>
-  <small>PROJETO ACADÊMICO · PRIMEIRA ETAPA</small>
-  <h1>QuadraFácil</h1>
-  <p>O serviço Spring Boot está em execução.</p>
-  <p>Um sistema para organizar reservas de quadras esportivas e reduzir conflitos de horário.</p>
-  <ul>
-    <li><a href="/api/status">Consultar status da aplicação</a></li>
-    <li><a href="/api/quadras">Ver exemplo de resposta de quadras</a></li>
-  </ul>
-  <p>Esta etapa contém a proposta, o modelo inicial e a base executável. As reservas e o banco serão implementados nas próximas etapas.</p>
-</main></body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuadraFácil</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+<body>
+<header>QuadraFácil</header>
+<main>
+<h1>Reservas de quadras</h1>
+<p id="aviso" role="status"></p>
+<section>
+<h2>Agenda</h2>
+<div class="campos"><label>Quadra<select id="quadra"></select></label><label>Data<input id="data" type="date"></label></div>
+<p id="janela">Carregando agenda...</p><ul id="ocupados"></ul>
+<form id="reserva">
+<h3>Nova reserva</h3>
+<div class="campos"><label>Cliente<select name="clienteId" required></select></label><label>Início<input name="inicio" type="time" step="1800" required></label><label>Fim<input name="fim" type="time" step="1800" required></label></div>
+<button disabled>Reservar</button>
+</form>
+</section>
+<div class="campos">
+<section><h2>Cadastrar cliente</h2><form id="cliente"><label>Nome<input name="nome" maxlength="100" required></label><label>E-mail<input name="email" type="email" maxlength="254" required></label><button>Salvar cliente</button></form></section>
+<section><h2>Cadastrar quadra</h2><form id="cadastro"><label>Nome<input name="nome" maxlength="100" required></label><label>Modalidade<input name="modalidade" maxlength="40" required></label><label>Preço por hora (R$)<input name="precoHora" type="number" min="0.01" step="0.01" required></label><button>Salvar quadra</button></form></section>
+</div>
+<details><summary>Configurar funcionamento semanal</summary>
+<form id="semana"><p>Os horários valem para a quadra selecionada. Deixe os dois campos vazios nos dias fechados.</p><div id="dias" class="campos"></div><button disabled>Salvar funcionamento</button></form>
+</details>
+</main>
+</body>
 </html>

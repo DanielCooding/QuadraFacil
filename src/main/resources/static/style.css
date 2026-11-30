@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f4f6f4; color: #20362b; font: 16px/1.5 system-ui, sans-serif; }
+header { background: #173c2e; color: white; padding: 16px max(16px, calc((100% - 860px) / 2)); font-weight: 700; }
+main { width: min(860px, calc(100% - 32px)); margin: 24px auto; }
+section, details { background: white; border: 1px solid #d5dfd8; border-radius: 8px; padding: 18px; margin-bottom: 14px; }
+h1, h2, h3 { margin: 0 0 12px; line-height: 1.2; }
+h2 { font-size: 1.2rem; }
+.campos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+label { display: block; margin: 6px 0; }
+input, select, button { font: inherit; padding: 7px 9px; border-radius: 5px; }
+input, select { display: block; width: 100%; border: 1px solid #87988d; background: white; }
+button { margin-top: 9px; border: 0; background: #205740; color: white; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+fieldset { min-width: 0; border: 1px solid #d5dfd8; }
+summary { cursor: pointer; font-weight: 650; }
+#aviso:empty { display: none; }
+#aviso { padding: 10px; background: #e1f1e7; }
+#aviso.erro { background: #fce7e4; color: #83261d; }
+li button { margin: 3px 0 3px 8px; }
