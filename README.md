@@ -24,7 +24,6 @@ java -jar target/quadrafacil-inicial-0.1.0.jar
 
 | Método | Caminho | Resultado |
 |---|---|---|
-| GET | `/` e `/api/status` | Apresentação e status |
 | POST, GET | `/api/clientes` | Cadastra ou lista clientes |
 | GET | `/api/clientes/{id}` | Consulta cliente |
 | POST, GET | `/api/quadras` | Cadastra ou lista quadras |
