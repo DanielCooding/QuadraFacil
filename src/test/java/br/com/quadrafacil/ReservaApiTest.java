@@ -61,6 +61,18 @@ class ReservaApiTest {
     }
 
     @Test
+    void aceitaDataBrasileiraERejeitaDataInexistente() throws Exception {
+        String iso = pedido(quadra.getId(), "18:00", "19:00");
+        String dia = data.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/uuuu"));
+        String brasileiro = iso.replace(data + "T18:00:00-03:00", dia + " 18:00")
+                .replace(data + "T19:00:00-03:00", dia + " 19:00");
+        enviar("POST", RESERVAS, brasileiro.replace(dia, "31/02/2030"), 400);
+        var resposta = json.readTree(enviar("POST", RESERVAS, brasileiro, 201).body());
+        assertEquals(data + "T21:00:00Z", resposta.get("inicio").asText());
+        assertEquals(data + "T22:00:00Z", resposta.get("fim").asText());
+    }
+
+    @Test
     void criaEConsultaReservaComPrecoContratado() throws Exception {
         var criada = enviar("POST", RESERVAS, pedido("18:00:00-03:00", "19:30:00-03:00"), 201);
         var resposta = json.readTree(criada.body());
